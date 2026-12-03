@@ -376,6 +376,11 @@
         </div>
       </section>
 
+      <div class="partner-strip">
+        <span class="partner-label">联合出品</span>
+        <img class="partner-logo" src="./icons/maoqi-logo.png" alt="茂奇机器人编程中心">
+      </div>
+
       <section class="metrics" aria-label="学习概况">
         <div class="metric"><b>${answered}<small>/${TOTAL}</small></b><span>已练题数</span></div>
         <div class="metric"><b>${accuracy()}<small>%</small></b><span>累计正确率</span></div>

@@ -14,6 +14,10 @@ Page({
     submitLabel: "请选择答案",
     isLast: false,
     isJudge: false,
+    isMultiple: false,
+    showSubmit: false,
+    showSingleNote: false,
+    hintText: "",
     typeLabel: "",
     modeLabel: "",
     correctText: "",
@@ -44,6 +48,7 @@ Page({
     }
     const record = session.answers[question.id] || null;
     const selected = record ? record.selected : [];
+    const isMultiple = question.type === "multiple";
     this.previousWrong = false;
     this.setData({
       question,
@@ -59,6 +64,10 @@ Page({
         selected.length > 0 ? `提交答案（已选 ${selected.length} 项）` : "请选择答案",
       isLast: session.index >= session.ids.length - 1,
       isJudge: question.type === "judge",
+      isMultiple,
+      showSubmit: !record && isMultiple,
+      showSingleNote: !record && !isMultiple,
+      hintText: isMultiple ? "可多选，选好后点“提交答案”" : "点击选项后立即判题",
       typeLabel: store.typeLabel(question.type),
       modeLabel: session.domain || store.modeLabel(session.mode),
       correctText: store.answerText(question, question.answer),
@@ -142,6 +151,8 @@ Page({
         options: this.buildOptions(question, result.record, result.record.selected),
         progress: Math.round(((this.data.index + 1) / this.data.total) * 100),
         canSubmit: false,
+        showSubmit: false,
+        showSingleNote: false,
         selectedText: store.answerText(question, result.record.selected),
         feedbackNote:
           result.record.correct && result.previousWrong ? "这道题已从错题本移出" : "",

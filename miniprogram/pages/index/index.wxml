@@ -40,6 +40,11 @@
     </view>
   </view>
 
+  <view class="partner-strip">
+    <text class="partner-label">联合出品</text>
+    <image class="partner-logo" src="/assets/maoqi-logo.png" mode="aspectFit" />
+  </view>
+
   <view class="metrics">
     <view class="metric">
       <view class="metric-value">{{answered}}<text class="metric-small">/{{total}}</text></view>

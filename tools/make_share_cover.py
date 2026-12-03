@@ -47,6 +47,18 @@ for i in range(4):
         draw.line((x + 6, y, x + 56, y), fill=(212, 166, 93), width=1)
 draw.text((46, 350), "一渡 · 二渡 · 三渡 · 四渡", font=font_hei_tiny, fill=(238, 204, 155))
 
+# partner logo card
+logo = Image.open(ROOT / "assets-src" / "maoqi-logo.jpg").convert("RGB").crop((292, 203, 1464, 665))
+logo.thumbnail((180, 72), Image.LANCZOS)
+card_w, card_h = 204, 88
+card_x, card_y = 274, 296
+draw.rounded_rectangle(
+    (card_x, card_y, card_x + card_w, card_y + card_h),
+    radius=10,
+    fill=(255, 253, 248),
+)
+img.paste(logo, (card_x + (card_w - logo.width) // 2, card_y + (card_h - logo.height) // 2))
+
 # watermark character
 watermark = Image.new("RGBA", (W, H), (0, 0, 0, 0))
 wd = ImageDraw.Draw(watermark)

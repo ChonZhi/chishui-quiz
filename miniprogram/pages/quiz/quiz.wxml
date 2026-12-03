@@ -34,7 +34,7 @@
 
     <view class="quiz-hint" wx:if="{{!revealed}}">
       <text class="hint-mark">i</text>
-      <text>{{question.type === 'multiple' ? '可多选，选好后点“提交答案”' : '点击选项后立即判题'}}</text>
+      <text>{{hintText}}</text>
     </view>
 
     <view
@@ -64,7 +64,7 @@
 
   <view class="quiz-footer">
     <button
-      wx:if="{{!revealed && question.type === 'multiple'}}"
+      wx:if="{{showSubmit}}"
       class="btn btn-primary btn-block"
       bindtap="onSubmit"
       disabled="{{!canSubmit}}"
@@ -79,6 +79,6 @@
       {{isLast ? '查看本轮结果' : '下一题'}}
       <text class="footer-arrow">→</text>
     </button>
-    <text class="footer-note" wx:if="{{!revealed && question.type !== 'multiple'}}">选择后立即显示答案与解析</text>
+    <text class="footer-note" wx:if="{{showSingleNote}}">选择后立即显示答案与解析</text>
   </view>
 </view>

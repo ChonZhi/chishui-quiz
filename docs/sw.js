@@ -1,4 +1,4 @@
-const CACHE = "chishui-quiz-v2";
+const CACHE = "chishui-quiz-v3";
 const ASSETS = [
   "./",
   "./index.html",
@@ -10,6 +10,7 @@ const ASSETS = [
   "./icons/icon-512.png",
   "./icons/apple-touch-icon.png",
   "./icons/seal-64.png",
+  "./icons/maoqi-logo.jpg",
 ];
 
 self.addEventListener("install", (event) => {

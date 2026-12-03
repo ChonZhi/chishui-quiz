@@ -42,7 +42,7 @@
 
   <view class="partner-strip">
     <text class="partner-label">联合出品</text>
-    <image class="partner-logo" src="/assets/maoqi-logo.png" mode="aspectFit" />
+    <image class="partner-logo" src="/assets/maoqi-logo.jpg" mode="aspectFit" />
   </view>
 
   <view class="metrics">

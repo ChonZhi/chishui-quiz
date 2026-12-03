@@ -77,6 +77,7 @@ Page({
     return {
       title: "赤水知行 · 错题本",
       path: "/pages/index/index",
+      imageUrl: "/assets/share-cover.png",
     };
   },
 });

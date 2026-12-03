@@ -137,6 +137,7 @@ Page({
     return {
       title: "赤水知行 · 学习报告",
       path: "/pages/index/index",
+      imageUrl: "/assets/share-cover.png",
     };
   },
 });

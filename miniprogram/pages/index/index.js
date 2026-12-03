@@ -120,6 +120,7 @@ Page({
     return {
       title: "赤水知行 · 四渡赤水研学题库",
       path: "/pages/index/index",
+      imageUrl: "/assets/share-cover.png",
     };
   },
 });

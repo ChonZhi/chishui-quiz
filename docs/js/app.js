@@ -21,6 +21,13 @@
     机器人竞赛与安全: "#4f6b4a",
   };
 
+  const DOMAIN_TINTS = {
+    四渡赤水: "#f5e2dc",
+    长征精神: "#f7ecd8",
+    机器人原理与编程: "#e5eef1",
+    机器人竞赛与安全: "#eaf0e5",
+  };
+
   const MODE_LABELS = {
     all: "顺序练习",
     random: "随机 20 题",
@@ -333,8 +340,9 @@
       .map((domain, index) => {
         const info = domainStats(domain.name);
         const color = domainColor(domain.name);
+        const tint = DOMAIN_TINTS[domain.name] || "#f5e2dc";
         return `
-          <button class="domain-card" type="button" data-action="start-domain" data-domain="${esc(domain.name)}" style="--accent:${color}">
+          <button class="domain-card" type="button" data-action="start-domain" data-domain="${esc(domain.name)}" style="--accent:${color};--tint:${tint}">
             <div class="domain-top">
               <span class="domain-no">${String(index + 1).padStart(2, "0")}</span>
               <span class="domain-short">${esc(domain.short || "研习")}</span>

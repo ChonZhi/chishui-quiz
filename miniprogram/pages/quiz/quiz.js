@@ -207,6 +207,7 @@ Page({
     return {
       title: "赤水知行 · 一起来刷题",
       path: "/pages/index/index",
+      imageUrl: "/assets/share-cover.png",
     };
   },
 });

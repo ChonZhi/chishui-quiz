@@ -1,5 +1,6 @@
 .quiz-page {
-  padding: 20rpx 36rpx calc(230rpx + env(safe-area-inset-bottom));
+  padding: 20rpx 36rpx 230rpx;
+  padding-bottom: calc(230rpx + env(safe-area-inset-bottom));
 }
 
 .quiz-top {
@@ -344,7 +345,8 @@
   right: 0;
   bottom: 0;
   left: 0;
-  padding: 18rpx 36rpx calc(22rpx + env(safe-area-inset-bottom));
+  padding: 18rpx 36rpx 22rpx;
+  padding-bottom: calc(22rpx + env(safe-area-inset-bottom));
   background: linear-gradient(180deg, rgba(244, 239, 228, 0), #f4efe4 34%);
 }
 

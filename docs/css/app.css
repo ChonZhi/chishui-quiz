@@ -448,30 +448,21 @@ body.is-focus .main {
 .partner-strip {
   display: flex;
   align-items: center;
-  gap: 12px;
+  justify-content: center;
   margin-top: 12px;
-  padding: 10px 14px;
+  padding: 12px 14px;
   border: 1px solid var(--line);
   border-radius: 16px;
   background: var(--surface);
   box-shadow: var(--shadow-small);
 }
 
-.partner-label {
-  flex: none;
-  padding-right: 11px;
-  border-right: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 9px;
-  letter-spacing: 0.16em;
-}
-
 .partner-logo {
   display: block;
-  width: 148px;
-  max-width: 58%;
+  width: 208px;
+  max-width: 72%;
   height: auto;
-  margin-left: auto;
+  margin: 0 auto;
 }
 
 .metric {

@@ -377,7 +377,6 @@
       </section>
 
       <div class="partner-strip">
-        <span class="partner-label">联合出品</span>
         <img class="partner-logo" src="./icons/maoqi-logo.jpg" alt="茂奇机器人编程中心">
       </div>
 

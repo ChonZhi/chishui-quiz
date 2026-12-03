@@ -377,7 +377,7 @@
       </section>
 
       <div class="partner-strip">
-        <img class="partner-logo" src="./icons/maoqi-logo.jpg" alt="茂奇机器人编程中心">
+        <img class="partner-logo" src="./icons/maoqi-logo.png" alt="茂奇机器人编程中心">
       </div>
 
       <section class="metrics" aria-label="学习概况">

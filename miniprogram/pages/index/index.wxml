@@ -41,7 +41,7 @@
   </view>
 
   <view class="partner-strip">
-    <image class="partner-logo" src="/assets/maoqi-logo.jpg" mode="aspectFit" />
+    <image class="partner-logo" src="/assets/maoqi-logo.png" mode="aspectFit" />
   </view>
 
   <view class="metrics">

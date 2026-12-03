@@ -137,17 +137,13 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 18rpx;
-  padding: 18rpx 22rpx;
-  border: 1rpx solid rgba(69, 54, 35, 0.13);
-  border-radius: 26rpx;
-  background: #fffdf8;
-  box-shadow: 0 10rpx 24rpx rgba(58, 42, 25, 0.04);
+  margin-top: 10rpx;
+  padding: 8rpx 0 0;
 }
 
 .partner-logo {
-  width: 360rpx;
-  height: 142rpx;
+  width: 420rpx;
+  height: 166rpx;
 }
 
 .metric {

@@ -449,18 +449,14 @@ body.is-focus .main {
   display: flex;
   align-items: center;
   justify-content: center;
-  margin-top: 12px;
-  padding: 12px 14px;
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  background: var(--surface);
-  box-shadow: var(--shadow-small);
+  margin-top: 8px;
+  padding: 6px 0 0;
 }
 
 .partner-logo {
   display: block;
-  width: 208px;
-  max-width: 72%;
+  width: 228px;
+  max-width: 74%;
   height: auto;
   margin: 0 auto;
 }

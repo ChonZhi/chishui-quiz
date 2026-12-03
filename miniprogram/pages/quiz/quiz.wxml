@@ -20,7 +20,7 @@
       <button
         wx:for="{{options}}"
         wx:key="key"
-        class="option {{item.className}}"
+        class="option {{item.className}} {{revealed ? 'is-disabled' : ''}}"
         data-key="{{item.key}}"
         bindtap="onOption"
         hover-class="option-hover"

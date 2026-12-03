@@ -131,6 +131,10 @@
   opacity: 1;
 }
 
+.option.is-disabled {
+  opacity: 1;
+}
+
 .option-hover {
   background: #f6efe2;
 }

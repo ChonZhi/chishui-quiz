@@ -1,4 +1,4 @@
-const CACHE = "chishui-quiz-v1";
+const CACHE = "chishui-quiz-v2";
 const ASSETS = [
   "./",
   "./index.html",

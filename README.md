@@ -2,6 +2,9 @@
 
 把 Excel 题库变成手机刷题应用：**选完立即判对错、显示正确答案与解析、自动收集错题、可下一题**。
 
+![首页](docs/screenshots/home.png)
+![答题反馈](docs/screenshots/answer.png)
+
 本项目包含两套同源界面：
 
 - **手机网页版（H5 / PWA）**：微信里直接打开链接就能用，无需安装、无需登录；已配置 GitHub Pages 自动部署。

@@ -1,0 +1,84 @@
+<view class="quiz-page" wx:if="{{question}}">
+  <view class="quiz-top">
+    <view class="quiz-progress">第 <text class="quiz-num">{{index + 1}}</text> / {{total}} 题</view>
+    <view class="quiz-mode">{{modeLabel}}</view>
+  </view>
+  <view class="progress-track">
+    <view class="progress-fill" style="width:{{progress}}%"></view>
+  </view>
+
+  <view class="question-card">
+    <view class="q-meta">
+      <text class="q-type">{{typeLabel}}</text>
+      <text class="q-difficulty">{{question.difficulty}}</text>
+      <text class="q-domain">{{question.domain}}</text>
+    </view>
+
+    <view class="stem">{{question.stem}}</view>
+
+    <view class="options">
+      <button
+        wx:for="{{options}}"
+        wx:key="key"
+        class="option {{item.className}}"
+        data-key="{{item.key}}"
+        bindtap="onOption"
+        hover-class="option-hover"
+        disabled="{{revealed}}"
+      >
+        <text class="option-letter {{isJudge ? 'judge-letter' : ''}}">{{item.letter}}</text>
+        <text class="option-text">{{item.text}}</text>
+        <text class="option-state" wx:if="{{item.state}}">{{item.state}}</text>
+      </button>
+    </view>
+
+    <view class="quiz-hint" wx:if="{{!revealed}}">
+      <text class="hint-mark">i</text>
+      <text>{{question.type === 'multiple' ? '可多选，选好后点“提交答案”' : '点击选项后立即判题'}}</text>
+    </view>
+
+    <view
+      class="feedback {{record.correct ? 'good' : 'bad'}}"
+      wx:if="{{revealed}}"
+      id="feedbackPanel"
+    >
+      <view class="feedback-head">
+        <view class="feedback-icon">{{record.correct ? '✓' : '✕'}}</view>
+        <text class="feedback-title">{{record.correct ? '答对了' : '答错了'}}</text>
+      </view>
+      <view class="answer-compare" wx:if="{{!record.correct}}">
+        <text>你的答案 <text class="wrong-answer">{{selectedText}}</text></text>
+        <text class="answer-sep">·</text>
+        <text>正确答案 <text class="right-answer">{{correctText}}</text></text>
+      </view>
+      <view class="answer-compare" wx:else>
+        <text>答案 <text class="right-answer">{{correctText}}</text></text>
+      </view>
+      <view class="feedback-note" wx:if="{{feedbackNote}}">✓ {{feedbackNote}}</view>
+      <view class="analysis">
+        <view class="analysis-label">解析</view>
+        <text class="analysis-text">{{question.analysis}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="quiz-footer">
+    <button
+      wx:if="{{!revealed && question.type === 'multiple'}}"
+      class="btn btn-primary btn-block"
+      bindtap="onSubmit"
+      disabled="{{!canSubmit}}"
+    >
+      {{submitLabel}}
+    </button>
+    <button
+      wx:if="{{revealed}}"
+      class="btn btn-primary btn-block"
+      bindtap="onNext"
+    >
+      {{isLast ? '查看本轮结果' : '下一题'}}
+      <text class="footer-arrow">→</text>
+    </button>
+    <text class="footer-note" wx:if="{{!revealed && question.type !== 'multiple'}}">选择后立即显示答案与解析</text>
+  </view>
+</view>

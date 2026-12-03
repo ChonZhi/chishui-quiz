@@ -1,0 +1,86 @@
+<view class="page report-page">
+  <view class="page-head">
+    <view class="kicker">学习报告</view>
+    <view class="head-row">
+      <view class="head-title">走过的路，都算数。</view>
+    </view>
+    <text class="desc">数据保存在本机。这里记录你的作答、掌握度和最近练习。</text>
+  </view>
+
+  <view class="report-hero">
+    <view class="score-ring" style="background: conic-gradient(#A3322C {{accuracy}}%, #E9E0D0 0);">
+      <view class="score-ring-inner">
+        <view class="score-value">{{accuracy}}<text class="score-sign">%</text></view>
+        <text class="score-label">累计正确率</text>
+      </view>
+    </view>
+    <view class="report-copy">
+      <view class="report-title">{{heading}}</view>
+      <text class="report-desc">{{copy}}</text>
+      <view class="report-mini">
+        <view class="mini-item">
+          <text class="mini-value">{{plays}}</text>
+          <text class="mini-label">完成轮次</text>
+        </view>
+        <view class="mini-item">
+          <text class="mini-value">{{bestStreak}}</text>
+          <text class="mini-label">最佳连对</text>
+        </view>
+        <view class="mini-item">
+          <text class="mini-value">{{mastered}}</text>
+          <text class="mini-label">当前答对</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="title">篇章掌握度</text>
+      <text class="meta">按已练题目计算</text>
+    </view>
+    <view class="mastery-list">
+      <view wx:for="{{domains}}" wx:key="name" class="mastery-row">
+        <view class="mastery-top">
+          <text class="mastery-name">{{item.name}}</text>
+          <text class="mastery-value"><text class="mastery-percent" style="color:{{item.color}}">{{item.percent}}</text>% · {{item.answered}}/{{item.total}}</text>
+        </view>
+        <view class="mastery-bar">
+          <view class="mastery-fill" style="width:{{item.percent}}%;background:{{item.color}}"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="title">最近作答</text>
+      <text class="meta">最近 {{recentCount}} 次</text>
+    </view>
+    <view class="recent-list" wx:if="{{recentCount > 0}}">
+      <button
+        wx:for="{{recent}}"
+        wx:key="key"
+        class="recent-row"
+        data-id="{{item.id}}"
+        bindtap="onReview"
+        hover-class="recent-hover"
+      >
+        <text class="recent-icon {{item.correct ? '' : 'bad'}}">{{item.correct ? '✓' : '✕'}}</text>
+        <view class="recent-text">
+          <text class="recent-stem">{{item.stem}}</text>
+          <text class="recent-meta">{{item.domain}} · {{item.time}}</text>
+        </view>
+      </button>
+    </view>
+    <view class="recent-empty" wx:else>
+      <text>还没有作答记录。</text>
+      <button class="link-button" bindtap="onGoPractice">去练习 →</button>
+    </view>
+  </view>
+
+  <view class="report-danger">
+    <view class="danger-copy">清除后，练习进度、错题和报告都会回到初始状态，且无法恢复。</view>
+    <button class="btn danger-btn" bindtap="onClear" hover-class="btn-hover">清除记录</button>
+  </view>
+</view>

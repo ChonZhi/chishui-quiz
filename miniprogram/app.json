@@ -1,0 +1,45 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/wrong/wrong",
+    "pages/report/report",
+    "pages/quiz/quiz",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#F4EFE4",
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "赤水知行",
+    "backgroundColor": "#F4EFE4",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#8D8375",
+    "selectedColor": "#A3322C",
+    "backgroundColor": "#FFFDF8",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "练习",
+        "iconPath": "assets/tab/home.png",
+        "selectedIconPath": "assets/tab/home-active.png"
+      },
+      {
+        "pagePath": "pages/wrong/wrong",
+        "text": "错题",
+        "iconPath": "assets/tab/wrong.png",
+        "selectedIconPath": "assets/tab/wrong-active.png"
+      },
+      {
+        "pagePath": "pages/report/report",
+        "text": "报告",
+        "iconPath": "assets/tab/report.png",
+        "selectedIconPath": "assets/tab/report-active.png"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

@@ -1,0 +1,7 @@
+qa/
+__pycache__/
+*.pyc
+tools/raw_questions.json
+miniprogram/project.private.config.json
+.DS_Store
+Thumbs.db

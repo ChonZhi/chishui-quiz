@@ -1,0 +1,48 @@
+<view class="page wrong-page">
+  <view class="page-head">
+    <view class="kicker">错题本</view>
+    <view class="head-row">
+      <view class="head-title">把错的，走对。</view>
+      <view class="count-pill"><text class="num">{{count}}</text> 道</view>
+    </view>
+    <text class="desc">答错的题会自动收在这里；同一道题答对后，会自动移出。</text>
+  </view>
+
+  <block wx:if="{{count > 0}}">
+    <view class="wrong-toolbar">
+      <view class="wrong-toolbar-copy">
+        <view><text class="toolbar-number">{{count}}</text> 道待巩固</view>
+        <text class="toolbar-sub">连续重练，直到全部答对</text>
+      </view>
+      <button class="btn btn-primary toolbar-btn" bindtap="onPracticeAll" hover-class="btn-hover">全部重练</button>
+    </view>
+
+    <view class="wrong-list">
+      <view wx:for="{{items}}" wx:key="id" class="wrong-card">
+        <view class="wrong-tags">
+          <text class="tag tag-red">{{item.type}}</text>
+          <text class="tag">{{item.domain}}</text>
+          <text class="tag tag-gold">{{item.difficulty}}</text>
+        </view>
+        <view class="wrong-stem">{{item.stem}}</view>
+        <view class="wrong-answers">
+          <text>你的答案 <text class="wrong-user">{{item.selectedText}}</text></text>
+          <text class="wrong-sep">·</text>
+          <text>正确答案 <text class="wrong-ok">{{item.answerText}}</text></text>
+        </view>
+        <view class="wrong-foot">
+          <button class="link-button" data-id="{{item.id}}" bindtap="onReview" hover-class="link-hover">
+            再做一次 <text class="arrow">→</text>
+          </button>
+        </view>
+      </view>
+    </view>
+  </block>
+
+  <view class="empty" wx:else>
+    <view class="empty-icon">✓</view>
+    <text class="empty-title">错题本是空的</text>
+    <text class="empty-desc">现在还没有答错的题。去练习一轮，错题会自动出现在这里。</text>
+    <button class="btn btn-primary" bindtap="onGoPractice" hover-class="btn-hover">去练习 <text class="arrow">→</text></button>
+  </view>
+</view>

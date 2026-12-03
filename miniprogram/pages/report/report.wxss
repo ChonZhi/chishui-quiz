@@ -1,0 +1,252 @@
+.report-page {
+  padding-top: 24rpx;
+}
+
+.report-hero {
+  display: flex;
+  align-items: center;
+  margin-top: 34rpx;
+  padding: 34rpx 30rpx;
+  border: 1rpx solid rgba(69, 54, 35, 0.13);
+  border-radius: 42rpx;
+  background: #fffdf8;
+  box-shadow: 0 20rpx 48rpx rgba(58, 42, 25, 0.07);
+}
+
+.score-ring {
+  flex: none;
+  width: 224rpx;
+  height: 224rpx;
+  border-radius: 50%;
+  background: #e9e0d0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-ring-inner {
+  width: 176rpx;
+  height: 176rpx;
+  border-radius: 50%;
+  background: #fffdf8;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.score-value {
+  color: #7a211d;
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 58rpx;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.score-sign {
+  margin-left: 2rpx;
+  font-size: 23rpx;
+  font-weight: 400;
+}
+
+.score-label {
+  margin-top: 8rpx;
+  color: #817769;
+  font-size: 16rpx;
+  letter-spacing: 0.08em;
+}
+
+.report-copy {
+  flex: 1;
+  min-width: 0;
+  margin-left: 28rpx;
+}
+
+.report-title {
+  font-family: "Songti SC", "STSong", "SimSun", serif;
+  font-size: 35rpx;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.report-desc {
+  display: block;
+  margin-top: 10rpx;
+  color: #817769;
+  font-size: 21rpx;
+  line-height: 1.65;
+}
+
+.report-mini {
+  display: flex;
+  margin-top: 16rpx;
+}
+
+.mini-item {
+  margin-right: 24rpx;
+}
+
+.mini-value {
+  display: block;
+  font-family: "Georgia", serif;
+  font-size: 30rpx;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.mini-label {
+  display: block;
+  margin-top: 3rpx;
+  color: #817769;
+  font-size: 16rpx;
+}
+
+.mastery-list {
+  padding: 28rpx 28rpx 12rpx;
+  border: 1rpx solid rgba(69, 54, 35, 0.13);
+  border-radius: 36rpx;
+  background: #fffdf8;
+  box-shadow: 0 10rpx 28rpx rgba(58, 42, 25, 0.05);
+}
+
+.mastery-row {
+  margin-bottom: 26rpx;
+}
+
+.mastery-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.mastery-name {
+  font-size: 24rpx;
+}
+
+.mastery-value {
+  color: #817769;
+  font-family: "Georgia", serif;
+  font-size: 20rpx;
+}
+
+.mastery-percent {
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.mastery-bar {
+  height: 9rpx;
+  margin-top: 12rpx;
+  border-radius: 999rpx;
+  background: #e9e0d0;
+  overflow: hidden;
+}
+
+.mastery-fill {
+  height: 100%;
+  border-radius: inherit;
+}
+
+.recent-list {
+  border: 1rpx solid rgba(69, 54, 35, 0.13);
+  border-radius: 36rpx;
+  background: #fffdf8;
+  overflow: hidden;
+}
+
+.recent-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 22rpx 24rpx;
+  border-bottom: 1rpx solid rgba(69, 54, 35, 0.1);
+}
+
+.recent-row:last-child {
+  border-bottom: none;
+}
+
+.recent-hover {
+  background: #faf6ed;
+}
+
+.recent-icon {
+  flex: none;
+  width: 44rpx;
+  height: 44rpx;
+  margin-right: 16rpx;
+  border-radius: 50%;
+  background: #e4f0e8;
+  color: #2f7657;
+  font-family: "Georgia", serif;
+  font-size: 24rpx;
+  font-weight: 700;
+  line-height: 44rpx;
+  text-align: center;
+}
+
+.recent-icon.bad {
+  background: #f5e2dc;
+  color: #a3322c;
+}
+
+.recent-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.recent-stem {
+  display: block;
+  overflow: hidden;
+  color: #4c453a;
+  font-size: 22rpx;
+  line-height: 1.45;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.recent-meta {
+  display: block;
+  margin-top: 4rpx;
+  color: #817769;
+  font-size: 17rpx;
+}
+
+.recent-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 26rpx 28rpx;
+  border: 1rpx dashed rgba(69, 54, 35, 0.18);
+  border-radius: 30rpx;
+  color: #817769;
+  font-size: 22rpx;
+}
+
+.report-danger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 46rpx;
+  padding-top: 28rpx;
+  border-top: 1rpx solid rgba(69, 54, 35, 0.13);
+}
+
+.danger-copy {
+  flex: 1;
+  margin-right: 20rpx;
+  color: #817769;
+  font-size: 19rpx;
+  line-height: 1.6;
+}
+
+.danger-btn {
+  flex: none;
+  height: 70rpx;
+  padding: 0 24rpx;
+  border: 1rpx solid rgba(163, 50, 44, 0.24);
+  border-radius: 18rpx;
+  background: #fff7f4;
+  color: #a3322c;
+  font-size: 22rpx;
+}

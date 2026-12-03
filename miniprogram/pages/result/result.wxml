@@ -1,0 +1,66 @@
+<view class="result-page">
+  <view class="result-eyebrow"><text class="line"></text>本轮完成<text class="line"></text></view>
+  <view class="result-title serif">{{title}}</view>
+  <view class="result-sub">{{sub}}</view>
+
+  <view class="result-ring" style="background: conic-gradient(#A3322C {{percent}}%, #E9E0D0 0);">
+    <view class="result-ring-inner">
+      <view class="result-percent">{{percent}}<text class="result-percent-sign">%</text></view>
+      <text class="result-ring-label">本轮正确率</text>
+    </view>
+  </view>
+
+  <view class="result-stats">
+    <view class="result-stat">
+      <text class="result-stat-value">{{correct}}</text>
+      <text class="result-stat-label">答对</text>
+    </view>
+    <view class="result-stat">
+      <text class="result-stat-value">{{wrong}}</text>
+      <text class="result-stat-label">答错</text>
+    </view>
+    <view class="result-stat">
+      <text class="result-stat-value">{{total}}</text>
+      <text class="result-stat-label">本轮题数</text>
+    </view>
+  </view>
+
+  <view class="result-actions">
+    <button wx:if="{{hasWrong}}" class="btn btn-primary btn-block" bindtap="onRetryWrong" hover-class="btn-hover">
+      只练错题（{{wrong}}）
+      <text class="footer-arrow">→</text>
+    </button>
+    <button
+      class="btn {{hasWrong ? 'btn-quiet' : 'btn-primary'}} btn-block"
+      bindtap="onRetry"
+      hover-class="btn-hover"
+    >
+      再练一次
+    </button>
+    <button class="btn btn-quiet btn-block" bindtap="onHome" hover-class="btn-hover">返回首页</button>
+  </view>
+
+  <view class="result-note">✓ 成绩与错题已保存到本机</view>
+
+  <view class="result-wrong" wx:if="{{hasWrong}}">
+    <view class="result-wrong-head">
+      <text class="result-wrong-title">错题回顾</text>
+      <text class="result-wrong-count">{{wrong}}</text>
+    </view>
+    <view class="result-wrong-list">
+      <button
+        wx:for="{{wrongItems}}"
+        wx:key="id"
+        class="result-wrong-item"
+        data-id="{{item.id}}"
+        bindtap="onReview"
+        hover-class="card-hover"
+      >
+        <text class="wrong-position">{{item.position}}</text>
+        <text class="wrong-stem">{{item.stem}}</text>
+        <text class="wrong-right">{{item.answer}}</text>
+      </button>
+    </view>
+    <text class="wrong-more" wx:if="{{wrong > 8}}">仅展示前 8 道，全部错题可在错题本查看</text>
+  </view>
+</view>

@@ -1,0 +1,100 @@
+<view class="page home-page">
+  <view class="hero">
+    <text class="hero-watermark">赤</text>
+    <view class="kicker">四渡赤水 · 研学题库</view>
+    <view class="hero-title serif">赤水知行</view>
+    <view class="hero-sub">{{total}} 道题，四个篇章。选完即判，错题自动收进错题本；把每一次选择，走成自己的路。</view>
+
+    <view class="hero-actions">
+      <button class="btn btn-cream hero-primary" bindtap="onPrimary" hover-class="btn-hover">
+        <text>{{primaryLabel}}</text>
+        <text class="btn-arrow">→</text>
+      </button>
+      <button class="btn hero-ghost" bindtap="onRandom" hover-class="btn-hover">
+        <text class="spark">✦</text>
+        <text>随机 20 题</text>
+      </button>
+    </view>
+
+    <view class="route">
+      <view class="route-stop">
+        <view class="route-dot"></view>
+        <text class="route-name">一渡</text>
+        <text class="route-meta">1935 · 土城</text>
+      </view>
+      <view class="route-stop">
+        <view class="route-dot"></view>
+        <text class="route-name">二渡</text>
+        <text class="route-meta">回师黔北</text>
+      </view>
+      <view class="route-stop">
+        <view class="route-dot"></view>
+        <text class="route-name">三渡</text>
+        <text class="route-meta">茅台调敌</text>
+      </view>
+      <view class="route-stop">
+        <view class="route-dot"></view>
+        <text class="route-name">四渡</text>
+        <text class="route-meta">跳出重围</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="metrics">
+    <view class="metric">
+      <view class="metric-value">{{answered}}<text class="metric-small">/{{total}}</text></view>
+      <view class="metric-label">已练题数</view>
+    </view>
+    <view class="metric">
+      <view class="metric-value">{{accuracy}}<text class="metric-small">%</text></view>
+      <view class="metric-label">累计正确率</view>
+    </view>
+    <view class="metric">
+      <view class="metric-value">{{streak}}</view>
+      <view class="metric-label">连续答对</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-head">
+      <text class="title">选择篇章</text>
+      <text class="meta">四个篇章 · 各 20 题</text>
+    </view>
+    <view class="domain-grid">
+      <button
+        wx:for="{{domains}}"
+        wx:key="name"
+        class="domain-card"
+        data-name="{{item.name}}"
+        bindtap="onDomain"
+        hover-class="card-hover"
+        style="border-top-color:{{item.color}}"
+      >
+        <view class="domain-top">
+          <text class="domain-no" style="color:{{item.color}}">{{item.no}}</text>
+          <text class="domain-short" style="background:{{item.tint}};color:{{item.color}}">{{item.short}}</text>
+        </view>
+        <text class="domain-title">{{item.name}}</text>
+        <view class="domain-bottom">
+          <text class="domain-meta">{{item.count}} 题 · 已练 {{item.answered}}</text>
+          <view class="domain-bar">
+            <view class="domain-fill" style="width:{{item.percent}}%;background:{{item.color}}"></view>
+          </view>
+        </view>
+      </button>
+    </view>
+  </view>
+
+  <view class="wrong-entry" wx:if="{{wrongCount > 0}}" bindtap="onWrongPractice" hover-class="card-hover">
+    <view class="wrong-entry-copy">
+      <view><text class="wrong-number">{{wrongCount}}</text> 道错题待巩固</view>
+      <text class="wrong-sub">答对后会自动移出错题本</text>
+    </view>
+    <view class="wrong-entry-action">去重练 <text class="arrow">→</text></view>
+  </view>
+
+  <view class="note">
+    <text class="note-mark">i</text>
+    <text>选择后立即判定对错并显示解析；答题进度只保存在当前手机，换设备不会同步，也不需要登录。</text>
+  </view>
+</view>
